@@ -8,9 +8,10 @@ const SITE_DATA = {
   nav: {
     logo: "CHEOLYONG",
     links: [
-      { label: "Tech", id: "tech" },
-      { label: "Projects", id: "projects" },
-      { label: "Timeline", id: "timeline" }
+      { label: "About", id: "about" },
+      { label: "Work", id: "projects" },
+      { label: "Skills", id: "tech" },
+      { label: "Journey", id: "timeline" }
     ],
     ctaLabel: "Contact",
     ctaId: "contact"
