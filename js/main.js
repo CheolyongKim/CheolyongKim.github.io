@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('nav-mobile').innerHTML = navMarkup + '<a href="#contact">Contact</a>';
 
   document.getElementById('project-grid').innerHTML = data.projects.items.map(function (project, index) {
-    return '<article class="project-card reveal">' +
+    return '<article class="project-card reveal-child" style="--i:' + (index + 1) + '">' +
       '<div class="project-copy"><span class="project-index">0' + (index + 1) + ' · ' + project.tag + '</span>' +
       '<h3>' + project.title + '</h3><p>' + project.desc + '</p>' +
       '<div class="project-meta"><span>Case study 준비 중</span><span aria-hidden="true">·</span><span>Prototype</span></div></div>' +
@@ -23,19 +23,19 @@ document.addEventListener('DOMContentLoaded', function () {
   }).join('');
 
   document.getElementById('tech-grid').innerHTML = data.tech.items.map(function (item, index) {
-    return '<article class="capability reveal"><span class="capability-number">0' + (index + 1) + '</span>' +
+    return '<article class="capability reveal-child" style="--i:' + (index + 1) + '"><span class="capability-number">0' + (index + 1) + '</span>' +
       '<h3>' + item.name + '</h3><p>' + item.desc + '</p></article>';
   }).join('');
 
-  document.getElementById('timeline-list').innerHTML = data.timeline.items.map(function (item) {
+  document.getElementById('timeline-list').innerHTML = data.timeline.items.map(function (item, index) {
     var parts = item.q.split('|');
-    return '<article class="timeline-row reveal"><div class="timeline-date">' + (parts[0] || '') + '</div>' +
+    return '<article class="timeline-row reveal-child" style="--i:' + (index + 1) + '"><div class="timeline-date">' + (parts[0] || '') + '</div>' +
       '<div class="timeline-body"><h3>' + (parts[1] || parts[0]) + '</h3><p>' + item.a + '</p></div></article>';
   }).join('');
 
-  document.getElementById('contact-grid').innerHTML = data.contact.items.map(function (item) {
+  document.getElementById('contact-grid').innerHTML = data.contact.items.map(function (item, index) {
     var external = item.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return '<div class="contact-link"><span>' + item.label + '</span><a href="' + item.href + '"' + external + '>' + item.value + '</a></div>';
+    return '<div class="contact-link reveal-child" style="--i:' + (index + 1) + '"><span>' + item.label + '</span><a href="' + item.href + '"' + external + '>' + item.value + '</a></div>';
   }).join('');
 
   var toggle = document.getElementById('nav-toggle');
@@ -62,5 +62,5 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }, { threshold: .08, rootMargin: '0px 0px -32px' });
-  document.querySelectorAll('.reveal').forEach(function (element) { observer.observe(element); });
+  document.querySelectorAll('.reveal, .reveal-child').forEach(function (element) { observer.observe(element); });
 });
